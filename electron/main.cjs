@@ -38,9 +38,16 @@ app.whenReady().then(() => {
     if (!ok) e.preventDefault()
   })
   // Nur was du IN ChatGPT/Gemini kopierst, wandert automatisch ins Claude-Paket
-  let lastClip = clipboard.readText()
+  const readClipboardText = () => {
+    try {
+      const value = clipboard.readText()
+      return typeof value === 'string' ? value : (value == null ? '' : String(value))
+    } catch { return '' }
+  }
+  let lastClip = readClipboardText()
   const watch = setInterval(() => {
-    const f = webContents.getFocusedWebContents(), t = clipboard.readText()
+    const f = webContents.getFocusedWebContents()
+    const t = readClipboardText()
     if (w.isFocused() && f && f.getType() === 'webview' && !f.getURL().includes('youtube.com') && t && t !== lastClip)
       w.webContents.send('text', { from: f.getURL().includes('gemini') ? 'Gemini' : 'ChatGPT', text: t.slice(0, 6000) })
     lastClip = t
