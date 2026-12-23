@@ -1,0 +1,47 @@
+{
+ "name": "nexus",
+ "productName": "NEXUS",
+ "version": "1.11.0",
+ "type": "module",
+ "main": "electron/main.cjs",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc --noEmit && vite build",
+  "start": "npm run build && electron .",
+  "exe": "npm run build && electron-builder --win --publish never"
+ },
+ "build": {
+  "appId": "local.nexus",
+  "files": [
+   "dist/**",
+   "electron/**"
+  ],
+  "directories": {
+   "output": "release"
+  },
+  "win": {
+   "target": "nsis"
+  },
+  "nsis": {
+   "oneClick": true,
+   "artifactName": "NEXUS-Setup.${ext}"
+  }
+ },
+ "dependencies": {
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "three": "^0.188.0"
+ },
+ "devDependencies": {
+  "@types/react": "^18.3.33",
+  "@types/react-dom": "^18.3.7",
+  "@types/three": "^0.188.0",
+  "@vitejs/plugin-react": "^4.7.0",
+  "electron": "^45.8.2",
+  "electron-builder": "^26.18.0",
+  "typescript": "^5.9.3",
+  "vite": "^6.4.6"
+ },
+ "description": "NEXUS AI Workspace",
+ "author": "Lasse"
+}
